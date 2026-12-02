@@ -54,8 +54,6 @@
 | **Frontend Hosting** | Vercel | Continuous deployment for the React + Vite frontend |
 | **Backend Hosting** | Render | Production hosting for Django + DRF + PostgreSQL |
 
-> **Golden Rule:** Do not try to master every tool upfront. Install and configure each technology strictly when the roadmap phase requires it.
-
 ---
 
 ## 4. Recommended Repository Structure
