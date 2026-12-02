@@ -6,7 +6,6 @@
 
 **Project Name:** Khao Khilao Dhaba  
 **Type:** Full-Stack Restaurant Management & Customer-Facing Web Application  
-**Target Reference Inspiration:** Aaoji Khaoji Fast Food Center (`aaojikhaojiffc.in`) — Vegetarian Restaurant & Fast Food Center  
 
 ### Core System Modules
 1. **Customer Website:** Home, Menu, Food Details, Cart, Checkout, Order Tracking, Contact.
@@ -489,3 +488,4 @@ khao-khilao-dhaba/
 
 ---
 
+All the best!
