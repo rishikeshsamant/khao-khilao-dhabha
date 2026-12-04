@@ -1,17 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-/* Base global defaults for Khao Khilao Dhaba */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+@theme {
+  /* Fonts */
+  --font-heading: "Poppins", sans-serif;
+  --font-sans: "Inter", sans-serif;
 
+  /* Brand Colors from Figma */
+  --color-brand: #c84616;
+  --color-brand-hover: #ac3810;
+  --color-brand-accent: #e85d26;
+  --color-accent: #d9511e;
+  --color-hero: #fff7ea;
+  --color-section: #fbf3e8;
+
+  /* Pure Veg & Badges */
+  --color-veg-bg: #edf5e9;
+  --color-veg-text: #34623a;
+  --color-bestseller: #f5b841;
+
+  /* Surfaces & Text */
+  --color-page: #fffaf3;
+  --color-surface: #ffffff;
+  --color-heading: #30251f;
+  --color-muted: #76695e;
+  --color-border: #e9ded2;
+}
+
+@layer base {
   body {
-    @apply bg-stone-50 text-stone-900 antialiased;
+    font-family: var(--font-sans);
+    background-color: var(--color-page);
+    color: var(--color-heading);
   }
 }
 
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover cursor-pointer;
+  }
 
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#dfd1c1] bg-white px-5 py-3 text-sm font-semibold text-heading transition-colors hover:bg-orange-50 cursor-pointer;
+  }
 
+  .dhaba-card {
+    @apply overflow-hidden rounded-xl border border-border bg-surface transition-shadow hover:shadow-md;
+  }
+}
 
 
