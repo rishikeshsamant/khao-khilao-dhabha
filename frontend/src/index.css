@@ -6,6 +6,11 @@
   --font-heading: "Poppins", sans-serif;
   --font-sans: "Inter", sans-serif;
 
+  /* TopBanner */
+  --color-banner: #34281F;
+  --color-banner-text: #FFF4DF;
+  --color-banner-accent: #F4C28C;
+
   /* Brand Colors from Figma */
   --color-brand: #c84616;
   --color-brand-hover: #ac3810;
@@ -48,5 +53,3 @@
     @apply overflow-hidden rounded-xl border border-border bg-surface transition-shadow hover:shadow-md;
   }
 }
-
-

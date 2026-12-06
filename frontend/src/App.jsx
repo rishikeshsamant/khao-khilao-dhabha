@@ -1,37 +1,43 @@
-import logo from './assets/logo.svg';
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Container from "./components/Container";
+import Button from "./components/Button";
 
 export default function App() {
   return (
-    <div className="min-h-screen p-8">
-      {/* Brand Logo Preview */}
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-11 h-11 rounded-full bg-brand-accent flex items-center justify-center">
-          <img src={logo} alt="Khao Khilao Dhaba Logo" className="w-7 h-7" />
-        </div>
-        <div>
-          <h1 className="font-heading text-xl font-bold text-heading leading-tight">
-            Khao Khilao
-          </h1>
-          <p className="text-[10px] font-semibold tracking-[0.36em] text-[#b4441d] uppercase">
-            DHABA
-          </p>
-        </div>
+    <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900">
+
+      <div className="flex h-8 w-full items-center justify-center bg-banner px-4">
+        <h1 className="font-sans text-xs font-normal leading-4 text-banner-text">
+          Made fresh. Served with love. Your neighbourhood dhaba, now at your doorstep.{" "}
+          <span className="text-banner-accent">
+            Desi Taste. Dil Se.
+          </span>
+        </h1>
       </div>
 
-      {/* Style Guide Preview Card */}
-      <div className="dhaba-card max-w-sm p-4">
-        <span className="inline-block rounded-full bg-veg-bg px-3 py-1 text-xs font-semibold text-veg-text mb-3">
-          ● 100% Pure Veg
-        </span>
-        <h2 className="font-heading text-lg font-semibold">Paneer Butter Masala</h2>
-        <p className="mt-1 text-sm text-muted">
-          Rich, creamy tomato gravy with soft cottage cheese cubes.
-        </p>
-        <div className="mt-4 flex gap-3">
-          <button className="btn-primary">Order Now</button>
-          <button className="btn-secondary">View Menu</button>
-        </div>
-      </div>
+      <Navbar />
+
+      <main className="flex-grow">
+        <Container className="py-16 text-center">
+          <h1 className="text-4xl font-extrabold tracking-tight text-stone-900">
+            Welcome to Khao Khilao Dhaba
+          </h1>
+          <p className="mt-4 text-lg text-stone-600 max-w-xl mx-auto">
+            Day 5 core layout shell is live. Test your reusable buttons below:
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Button variant="primary" onClick={() => alert("Primary clicked!")}>
+              Primary Action
+            </Button>
+            <Button variant="secondary">Secondary Action</Button>
+            <Button variant="outline">Outline Action</Button>
+          </div>
+        </Container>
+      </main>
+
+      <Footer />
     </div>
   );
 }
