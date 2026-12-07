@@ -1,4 +1,8 @@
-export default function BrandLogo({ className = "" }) {
+export default function BrandLogo({ className = "", variant = "light" }) {
+  const titleColor = variant === "dark" ? "text-white" : "text-heading";
+  const subtitleColor =
+    variant === "dark" ? "text-banner-accent" : "text-brand";
+
   return (
     <a
       href="/"
@@ -23,11 +27,15 @@ export default function BrandLogo({ className = "" }) {
 
       {/* Brand Name */}
       <div className="flex flex-col">
-        <span className="font-heading text-2xl font-bold leading-tight tracking-tight text-heading">
+        <span
+          className={`font-heading text-2xl font-bold leading-tight tracking-tight ${titleColor}`}
+        >
           Khao Khilao
         </span>
 
-        <span className="mt-0.5 text-center font-sans text-xs font-bold tracking-[0.4em] text-brand">
+        <span
+          className={`mt-0.5 text-center font-sans text-xs font-bold tracking-[0.4em] ${subtitleColor}`}
+        >
           DHABA
         </span>
       </div>

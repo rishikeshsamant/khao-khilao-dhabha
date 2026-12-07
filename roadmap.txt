@@ -1,0 +1,255 @@
+Complete 60-Day Development Roadmap (10 Phases)
+PART 1: FRONTEND DEVELOPMENT (Days 1–24)
+Phase 1 — Project Foundation & Navigation Shell (Days 1–6)
+Goal: Initialize the repository, configure the exact Figma Tailwind v4 theme, and wire up the persistent layout and multi-page router.
+Phase Deliverable: A running React app with the Figma color system, TopBanner, sticky Navbar (with mobile drawer), 4-column Footer, and all 6 primary routes working.
+- Day 1 — Repository & Git Initialization
+  - [x] 1. Create project folder khao-khilao-dhaba and initialize Git (git init)
+  - [x] 2. Create GitHub repository and add .gitignore (node_modules, venv, .env, dist, __pycache__)
+  - [x] 3. Add README.md and commit this blueprint file
+  - [x] 4. Make initial commit
+- Day 2 — React + Vite Setup & Figma Assets
+  - [x] 1. Create frontend folder using Vite (npm create vite@latest frontend -- --template react)
+  - [x] 2. Install dependencies (npm install) and verify local dev server (npm run dev)
+  - [x] 3. Remove default Vite boilerplate files (App.css, react.svg)
+  - [x] 4. Copy favicon.png and images/punjabi-thali.png from Figma assets into frontend/public/
+- Day 3 — Tailwind CSS v4 & Folder Architecture
+  - [x] 1. Install Tailwind CSS v4 (npm install tailwindcss @tailwindcss/vite) and configure vite.config.js
+  - [x] 2. Create src/components, src/pages, src/context, src/data, and src/services folders
+  - [x] 3. Configure src/index.css with Google Fonts (Poppins & Inter) and @theme color tokens (--color-brand: #c84616, --color-page: #fffaf3, --color-heading: #30251f, --color-banner: #34281f, --color-bestseller: #f5b841)
+  - [x] 4. Add .btn-primary, .btn-secondary, and .dhaba-card utility classes in @layer components
+- Day 4 — Brand Identity, SVG Logo & TopBanner
+  - [x] 1. Update index.html title to "Khao Khilao Dhaba — Desi Taste. Dil Se." and link favicon.png
+  - [x] 2. Create TopBanner.jsx (#34281f bar with "Made fresh. Served with love..." announcement)
+  - [x] 3. Build the circular orange (#e85d26) cloche/plate SVG icon + "Khao Khilao / DHABA" wordmark
+  - [x] 4. Verify typography (Poppins headings + Inter body) renders cleanly
+- Day 5 — Persistent Navbar & 4-Column Footer Components
+  - [x] 1. Create Navbar.jsx with Brand Logo, 4 center links (Home, Menu, About Us, Contact), Cart icon with 0 badge, Login link, Order Now CTA, and mobile hamburger toggle
+  - [x] 2. Create Footer.jsx (#30251f) with 4 columns: Brand bio, Quick Links, Come Find Us (Green Park, New Delhi), Opening Hours (11 AM – 11 PM), plus bottom Restaurant Admin ↗ link
+  - [x] 3. Assemble TopBanner, Navbar, and Footer inside App.jsx
+- Day 6 — Client-Side Routing (react-router-dom)
+  - [ ] 1. Install react-router-dom (npm install react-router-dom) and wrap <App /> in <BrowserRouter> inside main.jsx
+  - [ ] 2. Create placeholder pages: Home.jsx (/), Menu.jsx (/menu), About.jsx (/about), Contact.jsx (/contact), Cart.jsx (/cart), and Login.jsx (/login)
+  - [ ] 3. Convert all Navbar and Footer navigation buttons into <Link> and <NavLink> (with active #c84616 styling)
+  - [ ] 4. Test desktop navigation, mobile hamburger drawer, and browser Back/Forward buttons
+Phase 2 — Homepage, About & Contact Pages (Days 7–12)
+Goal: Build the complete Figma-accurate Homepage along with the standalone About Us and Contact pages.
+Phase Deliverable: A responsive, pixel-faithful Homepage, About page, and Contact page.
+- Day 7 — Asymmetric Split Hero (Left Column)
+  - [ ] 1. Create the #fff7ea hero section container (max-w-[1240px])
+  - [ ] 2. Add the "A LITTLE PUNJAB, ON YOUR PLATE" pill badge (#fff0d4)
+  - [ ] 3. Add the Poppins display headline ("Authentic Desi Flavours, Served Fresh.") and subtitle
+  - [ ] 4. Wire Explore Menu (/menu) and Order Now (/menu) CTA buttons + 3 trust badges (Freshly Prepared, Authentic Taste, Made With Love)
+- Day 8 — Hero Visuals, Floating Cards & 4-Pillar Trust Strip
+  - [ ] 1. Add the right-column rounded-arch image (/images/punjabi-thali.png) with the dashed #e7cda3 decorative ring
+  - [ ] 2. Build the two floating white cards: 4.8 ★★★★★ ("Loved by 1,200+ foodies") and ● 100% Pure Vegetarian
+  - [ ] 3. Build the 4-column Value Proposition strip below the hero (Desi recipes, asli taste, Fresh, every single day, Good food. Great prices., Hot food, at your door)
+- Day 9 — Circular Category Shortcuts ("What are you craving today?")
+  - [ ] 1. Create reusable CategoryCircle.jsx component (circular rounded-full image, hover border #d65a28, Explore ↗ caption)
+  - [ ] 2. Render all 6 Figma categories: North Indian Meals, Thalis, Main Course, Breads, Snacks, Beverages
+  - [ ] 3. Link each category circle to /menu?category=<CategoryName> and wire "View all →" to /menu
+- Day 10 — Customer Favourites Showcase (FoodCard v1)
+  - [ ] 1. Create FoodCard.jsx matching Figma: 1.5:1 image, optional BESTSELLER badge (#f5b841), floating ★ 4.8 pill, green Pure Veg dot-in-square icon, title, description, ₹ price, and ADD + button
+  - [ ] 2. Build the #fbf3e8 "Our Customer Favourites" section displaying the 4 signature dishes (Punjabi Special Thali ₹199, Paneer Butter Masala ₹179, Dal Makhani ₹149, Butter Naan ₹40)
+- Day 11 — Homepage Story, Reviews & Bottom CTA Banner
+  - [ ] 1. Build the 2-column "OUR STORY — A Little Taste of Home" section with restaurant interior photo, golden "Good food. Even better memories." badge, and "Get to Know Us →" button (/about)
+  - [ ] 2. Build "Straight From Our Foodies" 3-column review grid (Aarav Sharma, Priya Mehta, Rohan Verma)
+  - [ ] 3. Build the rounded #f6e4c6 bottom CTA card ("Craving Something Delicious?" → /menu)
+- Day 12 — Standalone About.jsx, Contact.jsx & Mobile Responsive Polish
+  - [ ] 1. Build full About.jsx page (dhaba heritage, 100% Pure Veg kitchen standards, chef story, and customer reviews)
+  - [ ] 2. Build full Contact.jsx page (Green Park address, phone/email cards, opening hours, Google Maps embed/directions link, and contact inquiry form)
+  - [ ] 3. Audit Homepage, About, and Contact across mobile (375px), tablet (768px), and desktop (1280px) and push to GitHub
+Phase 3 — Menu Exploration & Food Details (Days 13–18)
+Goal: Allow customers to browse, filter by the 6 Figma categories, search in real time, and inspect individual dishes.
+Phase Deliverable: Complete Menu page (/menu) and Food Details page (/menu/:id) driven by structured mock data.
+- Day 13 — Structured Menu Dataset (menuData.js)
+  - [ ] 1. Create src/data/menuData.js defining the 6 exact Figma categories (North Indian Meals, Thalis, Main Course, Breads, Snacks, Beverages)
+  - [ ] 2. Add 12+ realistic Pure Veg dishes with id, name, category, price, rating, isBestseller, description, prepTime, and image
+- Day 14 — Menu Page Header & Responsive Dish Grid
+  - [ ] 1. Build Menu.jsx with the warm dhaba section header ("SOMETHING FOR EVERY CRAVING — Explore Our Full Menu")
+  - [ ] 2. Render all dishes dynamically using .map() and FoodCard in a 1/2/4-column responsive grid
+- Day 15 — Interactive Category Filter Pills & URL Query Sync
+  - [ ] 1. Render interactive filter pills (All + the 6 Figma categories) styled with #c84616 active states
+  - [ ] 2. Read ?category= from the URL (useSearchParams) so clicking a category circle on the Homepage opens /menu pre-filtered to that category
+- Day 16 — Real-Time Search Bar & Empty State
+  - [ ] 1. Add a styled search input on Menu.jsx ("Search paneer, thali, naan...")
+  - [ ] 2. Combine case-insensitive search filtering with active category filtering
+  - [ ] 3. Build a friendly empty-state card with a "Reset Filters" button when zero dishes match
+- Day 17 — Food Details Page (/menu/:id)
+  - [ ] 1. Register /menu/:id in App.jsx and create FoodDetails.jsx
+  - [ ] 2. Link FoodCard image and title clicks to /menu/:id
+  - [ ] 3. Display large dish photo, Pure Veg badge, BESTSELLER tag, ★ rating, full description, price (₹), and interactive / qty / +
+  -  selector
+- Day 18 — Related Dishes & Phase 3 Git Push
+  - [ ] 1. Add a "You May Also Like" row on FoodDetails.jsx showing 3 dishes from the same category
+  - [ ] 2. Handle invalid dish IDs (/menu/999) with a clean "Dish not found" fallback
+  - [ ] 3. Test full browsing flow and push Phase 3 to GitHub
+Phase 4 — Global Cart, Checkout & Order Tracking UI (Days 19–24)
+Goal: Build global cart state (CartContext), inline ADD steppers on FoodCard, the /cart page, validated /checkout, and /track-order UI.
+Phase Deliverable: Complete end-to-end frontend ordering experience persisted in localStorage.
+- Day 19 — Global CartContext & localStorage Persistence
+  - [ ] 1. Create src/context/CartContext.jsx providing cartItems, addToCart, increaseQty, decreaseQty, removeFromCart, clearCart, totalItems, and subtotal
+  - [ ] 2. Hydrate initial state from localStorage and auto-save on every change
+  - [ ] 3. Wrap <App /> in <CartProvider> and connect the live totalItems count to the Navbar bag badge
+- Day 20 — Inline Stepper on FoodCard & CartItem Component
+  - [ ] 1. Upgrade FoodCard.jsx so clicking ADD + adds the item and swaps the button to an inline  1  +
+  -  stepper (matching standard food-ordering UX)
+  - [ ] 2. Wire the Add to Cart button on FoodDetails.jsx to CartContext
+  - [ ] 3. Create CartItem.jsx displaying dish thumbnail, Pure Veg icon, unit price, / +
+  -  controls, item subtotal, and remove button
+- Day 21 — Cart Page (/cart) & Bill Summary
+  - [ ] 1. Build Cart.jsx listing all CartItem rows on the left and a sticky Bill Details card on the right (Item Total, Taxes/Packaging, Grand Total)
+  - [ ] 2. Add a "Proceed to Checkout →" button linking to /checkout
+  - [ ] 3. Build an inviting empty-cart screen with a "Browse Menu" CTA when cartItems.length === 0
+- Day 22 — Checkout Page (/checkout) & Delivery Form
+  - [ ] 1. Register /checkout in App.jsx and build Checkout.jsx
+  - [ ] 2. Create delivery details form: Full Name, 10-digit Phone Number, Full Delivery Address, Delivery Instructions (optional), and Payment Method display (Cash on Delivery / UPI on Delivery)
+  - [ ] 3. Render a read-only Order Summary sidebar alongside the form
+- Day 23 — Checkout Validation & Order Confirmation UI
+  - [ ] 1. Validate required fields and 10-digit Indian phone number format with clear inline error messages
+  - [ ] 2. Create OrderConfirmation.jsx (/order-confirmation/:id) showing Order ID (e.g., #KKD-1024), status pill (Pending), delivery details, and itemized receipt
+  - [ ] 3. Save mock placed orders to localStorage temporarily so /track-order works immediately
+- Day 24 — Customer Order Tracking Page (/track-order) & Phase Push
+  - [ ] 1. Create TrackOrder.jsx (/track-order) and link it in the Navbar/Footer
+  - [ ] 2. Build an Order ID + Phone lookup form displaying a 3-step visual progress tracker (Pending → Preparing → Delivered)
+  - [ ] 3. Test complete Cart → Checkout → Confirmation → Track Order flow and push Phase 4 to GitHub
+PART 2: BACKEND, DATABASE & FULL-STACK INTEGRATION (Days 25–60)
+Phase 5 — Python & Django REST Backend Setup (Days 25–30)
+Goal: Stand up the Python + Django + DRF backend and expose menu endpoints matching the Figma data fields.
+Phase Deliverable: Working Django REST API serving categories and dishes with ratings, bestseller flags, and images.
+- Day 25 — Django Environment & Project Initialization
+  - [ ] 1. Create backend/ directory inside khao-khilao-dhaba
+  - [ ] 2. Create and activate Python virtual environment (python -m venv venv)
+  - [ ] 3. Install django, djangorestframework, and pillow (for food image uploads)
+  - [ ] 4. Initialize project (django-admin startproject config .) and verify python manage.py runserver
+- Day 26 — menu App & Media Configuration
+  - [ ] 1. Create menu app (python manage.py startapp menu) and register rest_framework and menu in INSTALLED_APPS
+  - [ ] 2. Configure MEDIA_URL = '/media/' and MEDIA_ROOT in config/settings.py and config/urls.py
+- Day 27 — Category & MenuItem Models
+  - [ ] 1. Create Category model (name, slug, image, display_order) in menu/models.py
+  - [ ] 2. Create MenuItem model (name, category FK, description, price, rating, is_bestseller, is_veg, is_available, image)
+- Day 28 — Migrations, Superuser & Seeding Figma Menu Data
+  - [ ] 1. Run makemigrations and migrate
+  - [ ] 2. Create superuser (python manage.py createsuperuser) and register Category and MenuItem in menu/admin.py
+  - [ ] 3. Add the 6 Figma categories and signature dishes (Punjabi Special Thali, Paneer Butter Masala, Dal Makhani, Butter Naan, etc.) via /admin
+- Day 29 — Menu & Category REST APIs
+  - [ ] 1. Create CategorySerializer and MenuItemSerializer in menu/serializers.py
+  - [ ] 2. Build GET /api/categories/ and GET /api/menu/ (supporting ?category=, ?search=, and ?bestseller=true query params)
+  - [ ] 3. Test endpoints in browser and Postman
+- Day 30 — Food Detail API & Git Push
+  - [ ] 1. Create GET /api/menu/<id>/ detail endpoint with proper 404 Not Found handling
+  - [ ] 2. Freeze dependencies (pip freeze > requirements.txt) and push backend to GitHub
+Phase 6 — PostgreSQL & Live Frontend-Backend Integration (Days 31–36)
+Goal: Migrate from SQLite to PostgreSQL and replace frontend mock data with live API calls.
+Phase Deliverable: Homepage bestsellers, category circles, Menu filters, and Food Details render live data from PostgreSQL.
+- Day 31 — PostgreSQL Setup & Django Connection
+  - [ ] 1. Install PostgreSQL locally and create database khao_khilao_dhaba_db
+  - [ ] 2. Install psycopg2-binary and configure DATABASES in config/settings.py
+  - [ ] 3. Run python manage.py migrate on PostgreSQL and re-seed categories & dishes
+- Day 32 — CORS & API Service Layer (api.js)
+  - [ ] 1. Install and configure django-cors-headers allowing http://localhost:5173
+  - [ ] 2. Create frontend/.env (VITE_API_URL=http://127.0.0.1:8000/api) and src/services/api.js helper wrapper
+- Day 33 — Connect Homepage Favourites & Categories to Live API
+  - [ ] 1. Fetch GET /api/categories/ for the 6 circular category shortcuts on Home.jsx
+  - [ ] 2. Fetch GET /api/menu/?bestseller=true for the "Our Customer Favourites" section on Home.jsx
+- Day 34 — Connect Menu.jsx to Live API & Remove Mock Data
+  - [ ] 1. Fetch categories and dishes dynamically in Menu.jsx
+  - [ ] 2. Delete src/data/menuData.js so the app runs 100% on PostgreSQL data
+- Day 35 — Loading Skeletons, Error States & Image Fallback Handling
+  - [ ] 1. Add warm skeleton loaders matching FoodCard dimensions while API requests are in flight
+  - [ ] 2. Add clean retry/error banners if the Django server is unreachable
+- Day 36 — Connect FoodDetails.jsx (GET /api/menu/<id>/) & End-to-End Test
+  - [ ] 1. Fetch single dish details by ID in FoodDetails.jsx
+  - [ ] 2. Verify category click on Home → filtered Menu → Food Details → Add to Cart flow end-to-end
+Phase 7 — Authentication & Restaurant Admin Dashboard (Days 37–42)
+Goal: Enable secure login (/login & /admin/login) and full menu CRUD for the restaurant owner.
+Phase Deliverable: Authenticated admin dashboard where staff can add, edit, and delete dishes with image uploads.
+- Day 37 — Backend Token Authentication & Permissions
+  - [ ] 1. Enable rest_framework.authtoken in INSTALLED_APPS and run migrations
+  - [ ] 2. Create POST /api/auth/login/ (returning token + is_staff flag) and POST /api/auth/logout/
+  - [ ] 3. Apply IsAdminUser permission to POST, PUT/PATCH, and DELETE endpoints on /api/menu/
+- Day 38 — AuthContext & Login Pages (/login & /admin/login)
+  - [ ] 1. Create src/context/AuthContext.jsx storing auth token and user role in localStorage
+  - [ ] 2. Connect /login (and /admin/login, linked from Footer's Restaurant Admin ↗) to POST /api/auth/login/
+  - [ ] 3. Redirect staff users automatically to /admin/dashboard
+- Day 39 — Admin Dashboard Shell & Menu Table (/admin/dashboard)
+  - [ ] 1. Create AdminLayout with warm dark sidebar (#30251f) and links (Overview & Menu, Add Dish, Customer Orders, Back to Website)
+  - [ ] 2. Build AdminDashboard.jsx listing all menu items with thumbnail, category, price, bestseller badge, and Edit/Delete actions
+- Day 40 — Add New Dish Page (/admin/add-food)
+  - [ ] 1. Create AddFood.jsx with inputs for Name, Category dropdown, Description, Price (₹), is_bestseller checkbox, and Image file picker
+  - [ ] 2. Submit using FormData (multipart/form-data) with Authorization header to POST /api/menu/
+- Day 41 — Edit Dish Page (/admin/edit-food/:id)
+  - [ ] 1. Create EditFood.jsx pre-filled with existing dish details from GET /api/menu/<id>/
+  - [ ] 2. Submit updates via PATCH /api/menu/<id>/ and verify changes appear immediately on the public Menu
+- Day 42 — Delete Dish Modal & ProtectedRoute Guards
+  - [ ] 1. Add delete confirmation modal calling DELETE /api/menu/<id>/
+  - [ ] 2. Wrap all /admin/* routes in ProtectedRoute.jsx so non-admin visitors are redirected to /login
+Phase 8 — Real Orders, Checkout & Live Status Workflow (Days 43–48)
+Goal: Connect checkout to PostgreSQL, generate real Order IDs, power /track-order, and let admins manage fulfillment.
+Phase Deliverable: Full end-to-end order lifecycle from customer cart to admin kitchen status updates.
+- Day 43 — orders App & Relational Models
+  - [ ] 1. Create orders app (python manage.py startapp orders) and register in INSTALLED_APPS
+  - [ ] 2. Create Customer (name, phone, address), Order (order_number, customer FK, total_amount, status [Pending, Preparing, Delivered], instructions, created_at), and OrderItem (order FK, menu_item FK, quantity, price)
+  - [ ] 3. Run migrations and register models in orders/admin.py
+- Day 44 — Order Creation, Tracking & Admin APIs
+  - [ ] 1. Create nested OrderSerializer and OrderItemSerializer with atomic create() logic
+  - [ ] 2. Build POST /api/orders/ (public checkout), GET /api/orders/track/?order_number=...&phone=... (public tracking), GET /api/orders/ (admin list), and PATCH /api/orders/<id>/ (admin status update)
+  - [ ] 3. Test order creation and tracking in Postman
+- Day 45 — Connect Checkout.jsx to POST /api/orders/
+  - [ ] 1. Submit validated delivery form and serialized cartItems to POST /api/orders/
+  - [ ] 2. Handle API errors and loading spinner on the Place Order button
+- Day 46 — Dynamic OrderConfirmation.jsx & Cart Reset
+  - [ ] 1. Redirect on successful checkout to /order-confirmation/:orderNumber
+  - [ ] 2. Fetch and display real Order ID, status badge, delivery address, and itemized bill
+  - [ ] 3. Clear CartContext and localStorage cart upon order confirmation
+- Day 47 — Live Customer Order Tracking (/track-order)
+  - [ ] 1. Connect TrackOrder.jsx to GET /api/orders/track/
+  - [ ] 2. Render live status progress bar (Pending → Preparing → Delivered) and order summary
+- Day 48 — Admin Order Management & Status Transitions (/admin/orders)
+  - [ ] 1. Build AdminOrders.jsx displaying all customer orders sorted newest-first with filter tabs (All, Pending, Preparing, Delivered)
+  - [ ] 2. Wire status action buttons (Mark Preparing, Mark Delivered) to PATCH /api/orders/<id>/ and verify live updates reflect on /track-order
+Phase 9 — Quality Assurance & Cloud Deployment (Days 49–54)
+Goal: Test every customer and admin path and deploy the full-stack application to Render and Vercel.
+Phase Deliverable: Live production website and REST API accessible on the internet.
+- Day 49 — Customer Journey End-to-End QA
+  - [ ] 1. Audit all Homepage sections, category shortcuts, and Navbar/Footer links
+  - [ ] 2. Test Menu search, category query params, Food Details, and inline ADD / + / - steppers
+  - [ ] 3. Verify localStorage cart persistence across refreshes
+- Day 50 — Checkout, Tracking & Admin QA
+  - [ ] 1. Test Checkout validation, order submission, Confirmation receipt, and Track Order lookup
+  - [ ] 2. Test Admin Login, route protection, Dish CRUD (with image upload), and Order status transitions
+- Day 51 — Bug Fixing & Edge-Case Hardening
+  - [ ] 1. Fix any UI overflow, API error handling, or empty-state edge cases discovered during QA
+  - [ ] 2. Verify graceful handling of unavailable dishes or invalid Order IDs
+- Day 52 — Django Production Hardening
+  - [ ] 1. Configure environment variables (SECRET_KEY, DEBUG=False, DATABASE_URL, ALLOWED_HOSTS)
+  - [ ] 2. Install and configure whitenoise and gunicorn, and update CORS_ALLOWED_ORIGINS for Vercel
+- Day 53 — Deploy Backend & PostgreSQL on Render
+  - [ ] 1. Provision PostgreSQL database and Django Web Service on Render
+  - [ ] 2. Run production migrations, create production admin superuser, and seed initial Figma menu items
+  - [ ] 3. Verify live /api/menu/ and /api/categories/ endpoints in Postman
+- Day 54 — Deploy Frontend on Vercel & Live Smoke Test
+  - [ ] 1. Deploy frontend/ to Vercel with VITE_API_URL pointing to your Render backend
+  - [ ] 2. Add vercel.json SPA rewrite ("source": "/(.*)", "destination": "/index.html") so direct refreshes on /menu or /admin/dashboard never 404
+  - [ ] 3. Run full end-to-end order test on the live production URLs
+Phase 10 — Visual Polish, SEO & Launch (Days 55–60)
+Goal: Refine every visual detail to match the Figma aesthetic and publish a portfolio-ready showcase.
+Phase Deliverable: Deployed, documented, portfolio-ready full-stack restaurant platform.
+- Day 55 — Figma Pixel-Polish Audit
+  - [ ] 1. Audit spacing, Poppins vs Inter font weights, shadow depths, and warm cream/terracotta contrast across all pages
+  - [ ] 2. Polish FoodCard hover zoom (scale-105), BESTSELLER badge alignment, and floating hero rating cards
+- Day 56 — Cross-Device Mobile Audit
+  - [ ] 1. Test 375px, 768px, 1024px, and 1440px viewports in DevTools
+  - [ ] 2. Polish mobile hamburger drawer, responsive 2-column trust strip, and sticky mobile checkout button
+- Day 57 — Local Business Details, Google Maps & Contact Form
+  - [ ] 1. Verify restaurant hours (11:00 AM – 11:00 PM, Every day), Green Park address, click-to-call +91 98765 43210, and social links
+  - [ ] 2. Embed interactive Google Maps location on /contact
+- Day 58 — Portfolio README.md & Screenshots
+  - [ ] 1. Capture high-resolution screenshots of Homepage, Menu, Cart/Checkout, Track Order, and Admin Dashboard
+  - [ ] 2. Write comprehensive README.md with live links, architecture diagram, features list, and local setup instructions
+- Day 59 — Walkthrough Demo & Final Production Check
+  - [ ] 1. Record a 60–90 second demo video showcasing browsing, ordering, tracking, and admin fulfillment
+  - [ ] 2. Perform final smoke test on live Vercel + Render URLs
+- Day 60 — Public Launch & Retrospective
+  - [ ] 1. Share live project, GitHub repo, and demo video on LinkedIn / X / GitHub profile
+  - [ ] 2. Write a 60-day build retrospective in your Developer Log below and celebrate!

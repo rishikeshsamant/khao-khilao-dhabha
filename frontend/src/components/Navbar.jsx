@@ -8,9 +8,7 @@ export default function Navbar({ cartCount = 0 }) {
     <header className="sticky top-0 z-50 bg-page/95 backdrop-blur border-b border-border">
       <Container className="flex items-center justify-between h-20">
         {/* Brand Logo */}
-        <a href="/">
-          <BrandLogo className="scale-80" />
-        </a>
+        <BrandLogo className="scale-80 origin-left" />
 
         {/* Navigation Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-heading">
