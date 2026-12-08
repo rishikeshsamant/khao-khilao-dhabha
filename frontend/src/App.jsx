@@ -1,6 +1,13 @@
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Container from "./components/Container";
+import { Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Menu from "./pages/Menu";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Cart from "./pages/Cart";
+import Login from "./pages/Login";
 
 export default function App() {
   return (
@@ -17,15 +24,15 @@ export default function App() {
 
       <Navbar />
 
-      <main className="flex-grow">
-        <Container className="py-16 text-center">
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-heading">
-            Welcome to Khao Khilao Dhaba
-          </h1>
-          <p className="mt-4 text-lg text-muted max-w-xl mx-auto">
-            Day 5 core layout shell is live.
-          </p>
-        </Container>
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/login" element={<Login />} />
+        </Routes>
       </main>
 
       <Footer />

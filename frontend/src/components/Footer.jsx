@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Container from "./Container";
 import BrandLogo from "./BrandLogo";
 import { ArrowUpRight } from "lucide-react";
@@ -10,7 +11,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Brand Logo & Tagline */}
           <div>
-            <BrandLogo variant="dark" className="scale-90 origin-left mb-4" />
+            <Link to="/">
+              <BrandLogo variant="dark" className="scale-90 origin-left mb-4" />
+            </Link>
             <p className="text-sm text-banner-text/80 leading-relaxed max-w-xs">
               Authentic flavours. Warm hospitality. A little taste of home,
               delivered with love.
@@ -27,36 +30,36 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3.5 text-sm">
               <li>
-                <a
-                  href="/"
-                  className="text-brand-accent font-medium hover:text-banner-accent transition-colors"
+                <Link
+                  to="/"
+                  className="hover:text-banner-accent transition-colors"
                 >
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/menu"
+                <Link
+                  to="/menu"
                   className="hover:text-banner-accent transition-colors"
                 >
                   Our Menu
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/about-us"
+                <Link
+                  to="/about"
                   className="hover:text-banner-accent transition-colors"
                 >
                   Our Story
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/contact"
+                <Link
+                  to="/contact"
                   className="hover:text-banner-accent transition-colors"
                 >
                   Contact Us
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -147,13 +150,13 @@ export default function Footer() {
         <div className="mt-12 pt-6 border-t border-banner-text/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-banner-text/65">
           <p>© {new Date().getFullYear()} Khao Khilao Dhaba. All rights reserved.</p>
 
-          <a
-            href="/admin/login"
+          <Link
+            to="/login"
             className="inline-flex items-center gap-1 text-banner-accent hover:underline font-medium"
           >
             Restaurant Admin
             <ArrowUpRight size={14} strokeWidth={2} />
-          </a>
+          </Link>
 
           <p>Good food brings people together.</p>
         </div>
