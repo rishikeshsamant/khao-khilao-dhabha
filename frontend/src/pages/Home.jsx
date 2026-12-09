@@ -1,5 +1,37 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ShoppingBag, Leaf, Flame, Heart } from "lucide-react";
+import {
+  ArrowRight,
+  ShoppingBag,
+  Leaf,
+  Flame,
+  Heart,
+  ConciergeBell,
+  Clock,
+} from "lucide-react";
+import punjabiThaliImg from "../assets/punjabi-thali.png";
+
+const VALUE_PILLARS = [
+  {
+    icon: ConciergeBell,
+    title: "Desi recipes, asli taste",
+    description: "Tradition in every bite",
+  },
+  {
+    icon: Leaf,
+    title: "Fresh, every single day",
+    description: "Quality you can taste",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Good food. Great prices.",
+    description: "Happiness, made affordable",
+  },
+  {
+    icon: Clock,
+    title: "Hot food, at your door",
+    description: "Delivered with care",
+  },
+];
 
 export default function Home() {
   return (
@@ -11,7 +43,7 @@ export default function Home() {
           {/* LEFT COLUMN (6 of 12 columns on desktop) */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             
-            {/* 2. PILL BADGE */}
+            {/* PILL BADGE */}
             <div className="inline-flex items-center gap-2 bg-[#fff0d4] px-3.5 py-1.5 rounded-full mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-brand"></span>
               <span className="text-[11px] font-semibold tracking-wider uppercase text-heading/80">
@@ -19,7 +51,7 @@ export default function Home() {
               </span>
             </div>
 
-            {/* 3. DISPLAY HEADLINE & SUBTITLE */}
+            {/* DISPLAY HEADLINE & SUBTITLE */}
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-heading leading-[1.12] tracking-tight mb-5">
               Authentic Desi <br />
               Flavours, <br />
@@ -31,7 +63,7 @@ export default function Home() {
               traditional dhaba from the comfort of your home.
             </p>
 
-            {/* 4A. CTA BUTTONS (Using <Link> + your index.css button classes) */}
+            {/* CTA BUTTONS */}
             <div className="flex flex-wrap items-center gap-3.5 mb-8">
               <Link to="/menu" className="btn-primary">
                 Explore Menu <ArrowRight className="w-4 h-4" />
@@ -42,7 +74,7 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* 4B. 3 TRUST BADGES */}
+            {/* 3 TRUST BADGES */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-[13px] font-medium text-muted">
               <div className="flex items-center gap-1.5">
                 <Leaf className="w-4 h-4 text-brand/80" />
@@ -60,13 +92,76 @@ export default function Home() {
 
           </div>
 
-          {/* RIGHT COLUMN PLACEHOLDER (Reserved for Day 8 Thali Image) */}
+          {/* RIGHT COLUMN: Circular Hero Visual & Floating Cards */}
           <div className="lg:col-span-6 flex justify-center">
-            <div className="w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] rounded-full border-2 border-dashed border-[#e7cda3] flex items-center justify-center text-muted text-sm">
-              Day 8: Punjabi Thali Image
+            <div className="relative">
+              
+              {/* Outer Dashed Decorative Ring */}
+              <div className="w-[310px] h-[310px] sm:w-[440px] sm:h-[440px] rounded-full border-2 border-dashed border-[#e7cda3] p-3.5 sm:p-5 flex items-center justify-center">
+                
+                {/* Inner Circular Photo */}
+                <div className="w-full h-full rounded-full overflow-hidden shadow-lg bg-section">
+                  <img
+                    src={punjabiThaliImg}
+                    alt="Punjabi Special Thali"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+              </div>
+
+              {/* Top-Right Floating Card: 100% Pure Vegetarian */}
+              <div className="absolute top-5 right-0 sm:top-7 sm:-right-3 z-10 bg-surface px-4 py-2.5 rounded-xl shadow-md border border-border flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-veg-text inline-block"></span>
+                <span className="text-xs sm:text-[13px] font-semibold text-heading">
+                  100% Pure Vegetarian
+                </span>
+              </div>
+
+              {/* Bottom-Left Floating Card: 4.8 Rating */}
+              <div className="absolute bottom-3 left-0 sm:bottom-5 sm:-left-4 z-10 bg-surface p-3 sm:px-4 sm:py-3 rounded-2xl shadow-md border border-border flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#fff3db] flex items-center justify-center text-heading text-base shrink-0">
+                  ★
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5 leading-none">
+                    <span className="font-heading font-bold text-sm text-heading">4.8</span>
+                    <span className="text-bestseller text-xs tracking-tight">★★★★★</span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-muted mt-1">
+                    Loved by 1,200+ foodies
+                  </p>
+                </div>
+              </div>
+
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* 2. 4-PILLAR VALUE PROPOSITION STRIP */}
+      <section className="bg-surface border-y border-border py-11 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {VALUE_PILLARS.map((pillar) => {
+            const IconComponent = pillar.icon;
+            return (
+              <div key={pillar.title} className="flex items-center gap-4">
+                <IconComponent
+                  className="w-7 h-7 text-brand shrink-0"
+                  strokeWidth={1.75}
+                />
+                <div>
+                  <h2 className="font-heading font-semibold text-heading text-[15px] leading-snug">
+                    {pillar.title}
+                  </h2>
+                  <p className="text-[13px] text-muted mt-0.5 leading-snug">
+                    {pillar.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </main>
