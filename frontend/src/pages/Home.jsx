@@ -9,6 +9,8 @@ import {
   Clock,
 } from "lucide-react";
 import punjabiThaliImg from "../assets/punjabi-thali.png";
+import { CATEGORIES } from "../data/categories";
+import CategoryCircle from "../components/CategoryCircle";
 
 const VALUE_PILLARS = [
   {
@@ -164,6 +166,44 @@ export default function Home() {
           })}
         </div>
       </section>
+
+      {/* 3. CIRCULAR CATEGORY SHORTCUTS */}
+      <section className="bg-page py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1240px] mx-auto">
+          
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand mb-2">
+                SOMETHING FOR EVERY CRAVING
+              </p>
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold text-heading leading-tight">
+                What are you craving today?
+              </h2>
+            </div>
+
+            <Link
+              to="/menu"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover transition-colors self-start sm:self-auto"
+            >
+              View all <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* 6-Column Category Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8">
+            {CATEGORIES.map((category) => (
+              <CategoryCircle
+                key={category.id}
+                name={category.name}
+                image={category.image}
+              />
+            ))}
+          </div>
+
+        </div>
+      </section>
+
     </main>
   );
 }
