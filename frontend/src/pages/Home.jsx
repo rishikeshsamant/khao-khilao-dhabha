@@ -11,6 +11,8 @@ import {
 import punjabiThaliImg from "../assets/punjabi-thali.png";
 import { CATEGORIES } from "../data/categories";
 import CategoryCircle from "../components/CategoryCircle";
+import { MENU_ITEMS } from "../data/menuData";
+import FoodCard from "../components/FoodCard";
 
 const VALUE_PILLARS = [
   {
@@ -198,6 +200,39 @@ export default function Home() {
                 name={category.name}
                 image={category.image}
               />
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 4. OUR CUSTOMER FAVOURITES */}
+      <section className="bg-section py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1240px] mx-auto">
+          
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand mb-2">
+                TRIED, TASTED & LOVED
+              </p>
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold text-heading leading-tight">
+                Our Customer Favourites
+              </h2>
+              <p className="text-muted text-sm sm:text-[15px] mt-1.5">
+                The dishes that keep our guests coming back for more.
+              </p>
+            </div>
+
+            <Link to="/menu" className="btn-secondary self-start sm:self-auto">
+              View Full Menu <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* 4-Column Responsive Dish Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {MENU_ITEMS.slice(0, 4).map((dish) => (
+              <FoodCard key={dish.id} dish={dish} />
             ))}
           </div>
 
