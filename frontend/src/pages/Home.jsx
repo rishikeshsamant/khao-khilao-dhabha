@@ -13,6 +13,7 @@ import { CATEGORIES } from "../data/categories";
 import CategoryCircle from "../components/CategoryCircle";
 import { MENU_ITEMS } from "../data/menuData";
 import FoodCard from "../components/FoodCard";
+import { REVIEWS } from "../data/reviews";
 
 const VALUE_PILLARS = [
   {
@@ -236,6 +237,134 @@ export default function Home() {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* 5. OUR STORY SECTION */}
+      <section className="bg-page py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          {/* Left Column: Restaurant Photo + Floating Golden Badge */}
+          <div className="lg:col-span-6 relative">
+            <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-section">
+              <img
+                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/cc/ce/a8/dhaba-by-claridges.jpg?w=900&h=-1&s=1"
+                alt="Khao Khilao Dhaba Interior"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Overlapping Golden Badge */}
+            <div className="absolute -bottom-5 right-4 sm:right-6 bg-bestseller text-heading px-5 py-4 rounded-2xl shadow-md max-w-[230px]">
+              <p className="font-heading font-bold text-sm leading-snug">
+                Good food. <br />
+                Even better memories.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: Story Copy & CTA */}
+          <div className="lg:col-span-6 flex flex-col items-start">
+            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand mb-2.5">
+              OUR STORY
+            </p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-heading leading-tight mb-5">
+              A Little Taste of Home
+            </h2>
+            <p className="text-muted text-[15px] leading-relaxed mb-4">
+              At Khao Khilao Dhaba, we believe the best meals are the ones that
+              feel like home. Our recipes are rooted in the bustling dhabas of
+              North India—slow-cooked, generously spiced, and always served with
+              love.
+            </p>
+            <p className="text-muted text-[15px] leading-relaxed mb-8">
+              From our kitchen to your table, it’s more than just food. It’s a
+              little piece of our heart.
+            </p>
+
+            <Link to="/about" className="btn-secondary">
+              Get to Know Us <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 6. CUSTOMER REVIEWS SECTION */}
+      <section className="bg-surface border-t border-border py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1240px] mx-auto">
+          
+          {/* Centered Section Header */}
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand mb-2">
+              HAPPY PLATES. HAPPY PEOPLE.
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold text-heading">
+              Straight From Our Foodies
+            </h2>
+          </div>
+
+          {/* 3-Column Review Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {REVIEWS.map((review) => (
+              <div
+                key={review.id}
+                className="bg-surface border border-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-2xs"
+              >
+                <div>
+                  {/* 5 Stars */}
+                  <div className="text-[#c58917] text-sm tracking-wider mb-4">
+                    ★★★★★
+                  </div>
+                  {/* Quote */}
+                  <p className="text-muted text-[14px] sm:text-[15px] leading-relaxed mb-6">
+                    “{review.quote}”
+                  </p>
+                </div>
+
+                {/* Reviewer Avatar & Info */}
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-full bg-[#f5ebd9] text-heading font-heading font-bold text-xs flex items-center justify-center shrink-0">
+                    {review.initials}
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-semibold text-sm text-heading leading-tight">
+                      {review.name}
+                    </h3>
+                    <p className="text-xs text-muted mt-0.5">
+                      {review.city} · Verified customer
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 7. BOTTOM CTA BANNER */}
+      <section className="bg-page py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1240px] mx-auto">
+          <div className="bg-[#f6e4c6] rounded-2xl px-6 py-10 sm:px-12 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand mb-2">
+                DIL SE BANAYA, AAPKE LIYE.
+              </p>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-heading leading-tight mb-2">
+                Craving Something Delicious?
+              </h2>
+              <p className="text-muted text-sm sm:text-[15px]">
+                Your next favourite meal is just a few clicks away.
+              </p>
+            </div>
+
+            <Link to="/menu" className="btn-primary shrink-0 self-start md:self-auto">
+              Order Your Favourite Food <ArrowRight className="w-4 h-4" />
+            </Link>
+
+          </div>
         </div>
       </section>
 
