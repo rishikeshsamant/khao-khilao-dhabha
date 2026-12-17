@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Search, UtensilsCrossed, X } from "lucide-react";
 import { MENU_ITEMS } from "../data/menuData";
 import FoodCard from "../components/FoodCard";
 
@@ -34,13 +34,25 @@ export default function Menu() {
     }
   };
 
-  // 3. Filter by category, search query, and pure veg toggle
+  // 3. Reset search, category, sort, and veg filters
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    setSortBy("popular");
+    setPureVegOnly(true);
+    searchParams.delete("category");
+    setSearchParams(searchParams);
+  };
+
+  // 4. Filter by category, search query, and pure veg toggle
   const filteredDishes = MENU_ITEMS.filter((dish) => {
     const matchesCategory =
       activeCategory === "All" || dish.category === activeCategory;
+    const normalizedQuery = searchQuery.trim().toLowerCase();
     const matchesSearch =
-      dish.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      dish.description.toLowerCase().includes(searchQuery.toLowerCase());
+      normalizedQuery === "" ||
+      dish.name.toLowerCase().includes(normalizedQuery) ||
+      dish.description.toLowerCase().includes(normalizedQuery) ||
+      dish.category.toLowerCase().includes(normalizedQuery);
     const matchesVeg = !pureVegOnly || dish.isVeg !== false;
 
     return matchesCategory && matchesSearch && matchesVeg;
@@ -87,9 +99,20 @@ export default function Menu() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search for your favourite dish..."
-              className="w-full h-11 pl-11 pr-4 rounded-xl bg-surface border border-border text-sm text-heading placeholder:text-muted focus:outline-none focus:border-brand transition-colors"
+              placeholder="Search paneer, thali, naan..."
+              aria-label="Search dishes"
+              className="w-full h-11 pl-11 pr-10 rounded-xl bg-surface border border-border text-sm text-heading placeholder:text-muted focus:outline-none focus:border-brand transition-colors"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted hover:text-heading hover:bg-section transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
@@ -163,17 +186,50 @@ export default function Menu() {
         <div className="mb-6">
           <p className="text-xs sm:text-[13px] text-muted">
             {filteredDishes.length} delicious {filteredDishes.length === 1 ? "dish" : "dishes"}
-            {activeCategory !== "All" ? ` in ${activeCategory}` : ""} · All made fresh to order
+            {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
+            {searchQuery.trim() ? ` matching "${searchQuery.trim()}"` : ""} · All made fresh to order
           </p>
         </div>
 
-        {/* 6. RESPONSIVE 1 / 2 / 4-COLUMN DISH GRID */}
+        {/* 6. RESPONSIVE 1 / 2 / 4-COLUMN DISH GRID OR EMPTY STATE */}
         <section aria-label="Full Menu Dishes">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredDishes.map((dish) => (
-              <FoodCard key={dish.id} dish={dish} />
-            ))}
-          </div>
+          {filteredDishes.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {filteredDishes.map((dish) => (
+                <FoodCard key={dish.id} dish={dish} />
+              ))}
+            </div>
+          ) : (
+            <div className="dhaba-card bg-section/70 py-14 px-6 text-center max-w-lg mx-auto my-6">
+              <div className="w-14 h-14 rounded-full bg-hero border border-border flex items-center justify-center mx-auto mb-4 text-brand">
+                <UtensilsCrossed className="w-6 h-6" />
+              </div>
+              <h2 className="font-heading text-xl font-bold text-heading mb-2">
+                No dishes found on the tawa
+              </h2>
+              <p className="text-sm text-muted mb-6 leading-relaxed">
+                We couldn&apos;t find any dishes matching
+                {searchQuery.trim() ? (
+                  <>
+                    {" "}
+                    <span className="font-semibold text-heading">
+                      &ldquo;{searchQuery.trim()}&rdquo;
+                    </span>
+                  </>
+                ) : (
+                  " your current filters"
+                )}
+                {activeCategory !== "All" ? ` in ${activeCategory}` : ""}. Try searching for paneer, dal, or naan.
+              </p>
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="btn-primary"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
         </section>
 
       </div>
