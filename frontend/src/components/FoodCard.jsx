@@ -1,14 +1,18 @@
+import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 
 export default function FoodCard({ dish }) {
   return (
     <div className="dhaba-card flex flex-col">
-      {/* 1. TOP IMAGE CONTAINER (1.5:1 Ratio) */}
-      <div className="relative aspect-[3/2] w-full overflow-hidden bg-section">
+      {/* 1. TOP IMAGE CONTAINER (1.5:1 Ratio) — Clickable to /menu/:id */}
+      <Link
+        to={`/menu/${dish.id}`}
+        className="group relative aspect-[3/2] w-full overflow-hidden bg-section block"
+      >
         <img
           src={dish.image}
           alt={dish.name}
-          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
 
         {/* Conditional BESTSELLER Badge */}
@@ -23,7 +27,7 @@ export default function FoodCard({ dish }) {
           <span className="text-bestseller">★</span>
           <span>{dish.rating}</span>
         </div>
-      </div>
+      </Link>
 
       {/* 2. BOTTOM CONTENT AREA */}
       <div className="p-5 flex flex-col flex-1">
@@ -35,10 +39,12 @@ export default function FoodCard({ dish }) {
           <span className="text-xs text-muted font-medium">Pure Veg</span>
         </div>
 
-        {/* Dish Title & Description */}
-        <h3 className="font-heading font-semibold text-lg text-heading mb-1">
-          {dish.name}
-        </h3>
+        {/* Dish Title (Clickable to /menu/:id) & Description */}
+        <Link to={`/menu/${dish.id}`} className="block mb-1">
+          <h3 className="font-heading font-semibold text-lg text-heading hover:text-brand transition-colors">
+            {dish.name}
+          </h3>
+        </Link>
         <p className="text-sm text-muted leading-relaxed line-clamp-2 mb-4">
           {dish.description}
         </p>
