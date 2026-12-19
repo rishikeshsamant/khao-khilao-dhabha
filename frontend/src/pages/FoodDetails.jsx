@@ -1,18 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Clock, Minus, Plus, ShoppingBag } from "lucide-react";
+import {
+  ArrowLeft,
+  Clock,
+  Minus,
+  Plus,
+  SearchX,
+  ShoppingBag,
+} from "lucide-react";
 import { MENU_ITEMS } from "../data/menuData";
+import FoodCard from "../components/FoodCard";
 
 export default function FoodDetails() {
-  // 1. Read dynamic ":id" from URL (e.g., /menu/1 -> id = "1")
+  // 1. Read dynamic ":id" from URL (e.g., /menu/1 or /menu/999)
   const { id } = useParams();
 
-  // 2. Match dish against MENU_ITEMS (String() handles both number and string IDs)
+  // 2. Find matching dish in MENU_ITEMS
   const dish = MENU_ITEMS.find((item) => String(item.id) === String(id));
 
   // 3. Interactive - / qty / + selector state
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
+
+  // Reset quantity & scroll to top when switching between related dishes (/menu/1 -> /menu/2)
+  useEffect(() => {
+    setQuantity(1);
+    setAddedFeedback(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [id]);
 
   const handleDecrease = () => {
     setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
@@ -28,24 +43,44 @@ export default function FoodDetails() {
     setTimeout(() => setAddedFeedback(false), 1500);
   };
 
-  // Fallback if dish ID doesn't exist
+  // 4. CLEAN "DISH NOT FOUND" FALLBACK FOR INVALID IDS (e.g., /menu/999)
   if (!dish) {
     return (
-      <main className="bg-page min-h-screen py-16 px-4 text-center">
-        <div className="max-w-md mx-auto dhaba-card p-8">
-          <h1 className="font-heading text-2xl font-bold text-heading mb-2">
+      <main className="bg-page min-h-screen py-16 px-4 sm:px-6 flex items-center justify-center">
+        <div className="dhaba-card bg-section/70 max-w-lg w-full p-8 sm:p-10 text-center">
+          <div className="w-16 h-16 rounded-full bg-hero border border-border flex items-center justify-center mx-auto mb-5 text-brand">
+            <SearchX className="w-7 h-7" />
+          </div>
+
+          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand mb-2">
+            ITEM # {id} NOT FOUND
+          </p>
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-heading mb-3">
             Dish not found
           </h1>
-          <p className="text-sm text-muted mb-6">
-            This item isn&apos;t on today&apos;s menu.
+          <p className="text-sm sm:text-[15px] text-muted leading-relaxed mb-7">
+            Looks like this dish isn&apos;t on our menu or the link has expired.
+            Explore our freshly prepared thalis, curries, and breads instead.
           </p>
-          <Link to="/menu" className="btn-primary">
-            Back to Full Menu
-          </Link>
+
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link to="/menu" className="btn-primary">
+              Explore Full Menu
+            </Link>
+            <Link to="/" className="btn-secondary">
+              Back to Home
+            </Link>
+          </div>
         </div>
       </main>
     );
   }
+
+  // 5. RELATED DISHES: Up to 3 other dishes from the same category
+  const relatedDishes = MENU_ITEMS.filter(
+    (item) =>
+      item.category === dish.category && String(item.id) !== String(dish.id)
+  ).slice(0, 3);
 
   return (
     <main className="bg-page min-h-screen py-8 md:py-12 px-4 sm:px-6 lg:px-8">
@@ -209,6 +244,35 @@ export default function FoodDetails() {
 
           </div>
         </section>
+
+        {/* 3. "YOU MAY ALSO LIKE" SECTION (3 Dishes From Same Category) */}
+        {relatedDishes.length > 0 && (
+          <section aria-label="You May Also Like" className="mt-14 md:mt-16">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand mb-1.5">
+                  MORE IN {dish.category}
+                </p>
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-heading">
+                  You May Also Like
+                </h2>
+              </div>
+
+              <Link
+                to={`/menu?category=${encodeURIComponent(dish.category)}`}
+                className="text-sm font-semibold text-brand hover:text-brand-hover transition-colors"
+              >
+                View all {dish.category} →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relatedDishes.map((relatedDish) => (
+                <FoodCard key={relatedDish.id} dish={relatedDish} />
+              ))}
+            </div>
+          </section>
+        )}
 
       </div>
     </main>
