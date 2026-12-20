@@ -4,9 +4,11 @@ import Container from "./Container";
 import Button from "./Button";
 import { ArrowRight, ShoppingBag, Menu as MenuIcon, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import { useCart } from "../context/CartContext";
 
-export default function Navbar({ cartCount = 0 }) {
+export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { totalItems } = useCart();
 
   // Dynamically highlights whichever tab matches the current URL
   const navLinkClass = ({ isActive }) =>
@@ -40,7 +42,7 @@ export default function Navbar({ cartCount = 0 }) {
 
         {/* Right Actions: Cart Bag + Login + Order Now */}
         <div className="flex items-center gap-4 sm:gap-5">
-          {/* Shopping Bag with Floating Badge */}
+          {/* Shopping Bag with Live Floating Badge */}
           <Link
             to="/cart"
             aria-label="View Cart"
@@ -49,7 +51,7 @@ export default function Navbar({ cartCount = 0 }) {
           >
             <ShoppingBag size={22} strokeWidth={1.8} />
             <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white leading-none">
-              {cartCount}
+              {totalItems}
             </span>
           </Link>
 
@@ -118,4 +120,4 @@ export default function Navbar({ cartCount = 0 }) {
       )}
     </header>
   );
-}
+} 
