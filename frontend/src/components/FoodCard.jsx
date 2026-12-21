@@ -1,7 +1,15 @@
 import { Link } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function FoodCard({ dish }) {
+  const { cartItems, addToCart, increaseQty, decreaseQty } = useCart();
+
+  // Check if this dish is already inside the global cart
+  const cartItem = cartItems.find(
+    (item) => String(item.id) === String(dish.id)
+  );
+
   return (
     <div className="dhaba-card flex flex-col">
       {/* 1. TOP IMAGE CONTAINER (1.5:1 Ratio) — Clickable to /menu/:id */}
@@ -49,19 +57,44 @@ export default function FoodCard({ dish }) {
           {dish.description}
         </p>
 
-        {/* Bottom Price & ADD + Action Row */}
+        {/* Bottom Price & ADD + / Inline Stepper Row */}
         <div className="mt-auto pt-2 flex items-center justify-between">
           <span className="font-heading font-bold text-lg text-heading">
             ₹{dish.price}
           </span>
 
-          <button
-            type="button"
-            className="bg-[#fff5eb] hover:bg-brand text-brand hover:text-white border border-[#f3d4bc] font-semibold text-xs tracking-wide px-4 py-2 rounded-lg transition-colors duration-200 inline-flex items-center gap-2 cursor-pointer"
-          >
-            <span>ADD</span>
-            <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
-          </button>
+          {cartItem ? (
+            <div className="inline-flex items-center rounded-lg bg-brand text-white overflow-hidden shadow-xs">
+              <button
+                type="button"
+                onClick={() => decreaseQty(dish.id)}
+                aria-label={`Decrease quantity of ${dish.name}`}
+                className="px-2.5 py-2 hover:bg-brand-hover transition-colors cursor-pointer"
+              >
+                <Minus className="w-3.5 h-3.5" strokeWidth={2.5} />
+              </button>
+              <span className="px-2.5 text-xs font-bold select-none">
+                {cartItem.quantity}
+              </span>
+              <button
+                type="button"
+                onClick={() => increaseQty(dish.id)}
+                aria-label={`Increase quantity of ${dish.name}`}
+                className="px-2.5 py-2 hover:bg-brand-hover transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => addToCart(dish, 1)}
+              className="bg-[#fff5eb] hover:bg-brand text-brand hover:text-white border border-[#f3d4bc] font-semibold text-xs tracking-wide px-4 py-2 rounded-lg transition-colors duration-200 inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>ADD</span>
+              <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
+  Check,
   Clock,
   Minus,
   Plus,
@@ -10,19 +11,22 @@ import {
 } from "lucide-react";
 import { MENU_ITEMS } from "../data/menuData";
 import FoodCard from "../components/FoodCard";
+import { useCart } from "../context/CartContext";
 
 export default function FoodDetails() {
-  // 1. Read dynamic ":id" from URL (e.g., /menu/1 or /menu/999)
   const { id } = useParams();
+  const { cartItems, addToCart } = useCart();
 
-  // 2. Find matching dish in MENU_ITEMS
   const dish = MENU_ITEMS.find((item) => String(item.id) === String(id));
 
-  // 3. Interactive - / qty / + selector state
+  // Check if dish is already in cart so we can display a helpful note
+  const existingCartItem = dish
+    ? cartItems.find((item) => String(item.id) === String(dish.id))
+    : null;
+
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
-  // Reset quantity & scroll to top when switching between related dishes (/menu/1 -> /menu/2)
   useEffect(() => {
     setQuantity(1);
     setAddedFeedback(false);
@@ -37,13 +41,13 @@ export default function FoodDetails() {
     setQuantity((prev) => prev + 1);
   };
 
-  // Temporary feedback until CartContext is wired on Day 19–20
+  // Wired directly to global CartContext
   const handleAddClick = () => {
+    addToCart(dish, quantity);
     setAddedFeedback(true);
-    setTimeout(() => setAddedFeedback(false), 1500);
+    setTimeout(() => setAddedFeedback(false), 1600);
   };
 
-  // 4. CLEAN "DISH NOT FOUND" FALLBACK FOR INVALID IDS (e.g., /menu/999)
   if (!dish) {
     return (
       <main className="bg-page min-h-screen py-16 px-4 sm:px-6 flex items-center justify-center">
@@ -76,7 +80,6 @@ export default function FoodDetails() {
     );
   }
 
-  // 5. RELATED DISHES: Up to 3 other dishes from the same category
   const relatedDishes = MENU_ITEMS.filter(
     (item) =>
       item.category === dish.category && String(item.id) !== String(dish.id)
@@ -121,14 +124,12 @@ export default function FoodDetails() {
                 className="w-full h-full object-cover"
               />
 
-              {/* BESTSELLER Tag */}
               {dish.isBestseller && (
                 <span className="absolute top-4 left-4 bg-bestseller text-heading text-xs font-bold tracking-wider uppercase px-3 py-1.5 rounded-md shadow-xs">
                   BESTSELLER
                 </span>
               )}
 
-              {/* ★ Rating Pill */}
               <div className="absolute bottom-4 right-4 bg-surface/95 text-heading text-sm font-semibold px-3 py-1.5 rounded-lg shadow-xs flex items-center gap-1.5">
                 <span className="text-bestseller">★</span>
                 <span>{dish.rating}</span>
@@ -137,7 +138,6 @@ export default function FoodDetails() {
 
             {/* RIGHT COLUMN: Dish Details & Interactive Quantity Selector */}
             <div className="flex flex-col">
-              {/* Pure Veg Badge + Category Shortcut */}
               <div className="flex flex-wrap items-center gap-3 mb-4">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-veg-bg border border-[#cfe3c8] text-xs font-semibold text-veg-text">
                   <span className="w-3.5 h-3.5 border border-veg-text rounded-[2px] flex items-center justify-center">
@@ -154,12 +154,10 @@ export default function FoodDetails() {
                 </Link>
               </div>
 
-              {/* Dish Title */}
               <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-heading leading-tight mb-3">
                 {dish.name}
               </h1>
 
-              {/* Rating & Prep Time */}
               <div className="flex flex-wrap items-center gap-3 text-sm text-muted mb-5">
                 <span className="inline-flex items-center gap-1 font-semibold text-heading">
                   <span className="text-bestseller">★</span>
@@ -176,7 +174,6 @@ export default function FoodDetails() {
                 )}
               </div>
 
-              {/* Full Description */}
               <p className="text-muted text-sm sm:text-base leading-relaxed mb-6">
                 {dish.description}
               </p>
@@ -186,7 +183,7 @@ export default function FoodDetails() {
                 <p className="text-xs uppercase tracking-wider text-muted mb-1">
                   Price
                 </p>
-                <div className="flex items-baseline gap-3">
+                <div className="flex flex-wrap items-baseline gap-3">
                   <span className="font-heading text-3xl font-bold text-heading">
                     ₹{dish.price}
                   </span>
@@ -196,7 +193,7 @@ export default function FoodDetails() {
                 </div>
               </div>
 
-              {/* Interactive - / qty / + Selector & Add Button */}
+              {/* Interactive - / qty / + Selector & Add to Cart Button */}
               <div className="flex flex-wrap items-center gap-4">
                 <div
                   role="group"
@@ -232,20 +229,43 @@ export default function FoodDetails() {
                   onClick={handleAddClick}
                   className="btn-primary h-12 px-7 text-base flex-1 sm:flex-initial"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>
-                    {addedFeedback
-                      ? `Added ${quantity} to Plate!`
-                      : `Add to Cart · ₹${dish.price * quantity}`}
-                  </span>
+                  {addedFeedback ? (
+                    <>
+                      <Check className="w-4 h-4" />
+                      <span>Added {quantity} to Cart!</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag className="w-4 h-4" />
+                      <span>Add to Cart · ₹{dish.price * quantity}</span>
+                    </>
+                  )}
                 </button>
               </div>
+
+              {/* Live Cart Status Hint */}
+              {existingCartItem && (
+                <p className="mt-3 text-xs text-muted">
+                  Already in your bag:{" "}
+                  <span className="font-semibold text-heading">
+                    {existingCartItem.quantity}{" "}
+                    {existingCartItem.quantity === 1 ? "plate" : "plates"}
+                  </span>{" "}
+                  ·{" "}
+                  <Link
+                    to="/cart"
+                    className="text-brand font-semibold hover:underline"
+                  >
+                    View Cart →
+                  </Link>
+                </p>
+              )}
             </div>
 
           </div>
         </section>
 
-        {/* 3. "YOU MAY ALSO LIKE" SECTION (3 Dishes From Same Category) */}
+        {/* 3. "YOU MAY ALSO LIKE" SECTION */}
         {relatedDishes.length > 0 && (
           <section aria-label="You May Also Like" className="mt-14 md:mt-16">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
