@@ -1,15 +1,15 @@
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { Routes, Route } from "react-router-dom";
-import FoodDetails from "./pages/FoodDetails";
 
+import FoodDetails from "./pages/FoodDetails";
 import Home from "./pages/Home";
 import Menu from "./pages/Menu";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
-import FoodDetails from "./pages/FoodDetails";
+import OrderConfirmation from "./pages/OrderConfirmation";
 import Checkout from "./pages/Checkout";
 
 
@@ -37,6 +37,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order-confirmation/:id" element={<OrderConfirmation />} />
           <Route path="/login" element={<Login />} />
         </Routes>
       </main>

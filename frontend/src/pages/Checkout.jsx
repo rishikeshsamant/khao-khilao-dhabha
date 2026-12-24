@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
   Banknote,
-  CheckCircle2,
   MapPin,
   Phone,
   QrCode,
@@ -17,9 +16,11 @@ import { useCart } from "../context/CartContext";
 const FREE_DELIVERY_THRESHOLD = 299;
 const DELIVERY_CHARGE = 30;
 const TAX_RATE = 0.05; // 5% restaurant GST & eco-friendly packaging
+export const ORDERS_STORAGE_KEY = "khao_khilao_dhaba_orders";
 
 export default function Checkout() {
-  const { cartItems, totalItems, subtotal } = useCart();
+  const navigate = useNavigate();
+  const { cartItems, totalItems, subtotal, clearCart } = useCart();
 
   // Controlled delivery form state
   const [formData, setFormData] = useState({
@@ -31,10 +32,10 @@ export default function Checkout() {
   });
 
   const [errors, setErrors] = useState({});
-  const [orderPreviewSubmitted, setOrderPreviewSubmitted] = useState(false);
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
-  // 1. EMPTY-CART GUARD (Prevents checking out with 0 items)
-  if (cartItems.length === 0) {
+  // 1. EMPTY-CART GUARD (Skipped while redirecting to order confirmation)
+  if (cartItems.length === 0 && !isPlacingOrder) {
     return (
       <main className="bg-page min-h-screen py-14 md:py-20 px-4 sm:px-6 flex items-center justify-center">
         <div className="dhaba-card bg-section/70 max-w-lg w-full p-8 sm:p-11 text-center">
@@ -86,7 +87,7 @@ export default function Checkout() {
     }
   };
 
-  // 4. FORM VALIDATION
+  // 4. FORM VALIDATION (Required fields + 10-digit Indian phone format)
   const validateForm = () => {
     const nextErrors = {};
 
@@ -96,25 +97,82 @@ export default function Checkout() {
       nextErrors.fullName = "Name must be at least 2 characters.";
     }
 
-    if (!/^\d{10}$/.test(formData.phone)) {
-      nextErrors.phone = "Enter a valid 10-digit mobile number.";
+    if (!formData.phone) {
+      nextErrors.phone = "Please enter your 10-digit Indian mobile number.";
+    } else if (!/^[6-9]\d{9}$/.test(formData.phone)) {
+      nextErrors.phone =
+        "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.";
     }
 
     if (!formData.address.trim()) {
       nextErrors.address = "Please enter your complete delivery address.";
     } else if (formData.address.trim().length < 10) {
-      nextErrors.address = "Please include house/flat number, street, and landmark.";
+      nextErrors.address =
+        "Please include house/flat number, street, and landmark.";
     }
 
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
 
-  // 5. SUBMIT HANDLER (Will redirect to /order-success on Day 23)
+  // 5. SAVE ORDER TO localStorage, CLEAR CART & REDIRECT TO /order-confirmation/:id
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-    setOrderPreviewSubmitted(true);
+
+    setIsPlacingOrder(true);
+
+    // Read existing saved orders from localStorage
+    let existingOrders = [];
+    try {
+      const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+      existingOrders = raw ? JSON.parse(raw) : [];
+    } catch (error) {
+      console.error("Failed to read existing orders:", error);
+      existingOrders = [];
+    }
+
+    // Generate clean Order ID: KKD-1024, KKD-1025, etc.
+    const nextOrderNumber = 1024 + existingOrders.length;
+    const orderId = `KKD-${nextOrderNumber}`;
+
+    const newOrder = {
+      id: orderId,
+      status: "Pending",
+      createdAt: new Date().toISOString(),
+      customer: {
+        fullName: formData.fullName.trim(),
+        phone: formData.phone,
+        address: formData.address.trim(),
+        instructions: formData.instructions.trim(),
+      },
+      paymentMethod: formData.paymentMethod,
+      items: cartItems.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        image: item.image,
+      })),
+      billing: {
+        itemTotal: subtotal,
+        taxesAndPackaging,
+        deliveryFee,
+        grandTotal,
+      },
+    };
+
+    try {
+      localStorage.setItem(
+        ORDERS_STORAGE_KEY,
+        JSON.stringify([newOrder, ...existingOrders])
+      );
+    } catch (error) {
+      console.error("Failed to save order to localStorage:", error);
+    }
+
+    clearCart();
+    navigate(`/order-confirmation/${orderId}`);
   };
 
   return (
@@ -187,6 +245,7 @@ export default function Checkout() {
                       value={formData.fullName}
                       onChange={handleChange}
                       placeholder="e.g., Aarav Sharma"
+                      aria-invalid={Boolean(errors.fullName)}
                       className={`w-full h-11 pl-10 pr-4 rounded-xl bg-surface border text-sm text-heading placeholder:text-muted focus:outline-none transition-colors ${
                         errors.fullName
                           ? "border-red-500 focus:border-red-500"
@@ -195,19 +254,19 @@ export default function Checkout() {
                     />
                   </div>
                   {errors.fullName && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
                       {errors.fullName}
                     </p>
                   )}
                 </div>
 
-                {/* 10-Digit Phone Number */}
+                {/* 10-Digit Indian Phone Number */}
                 <div>
                   <label
                     htmlFor="phone"
                     className="block text-sm font-semibold text-heading mb-1.5"
                   >
-                    10-Digit Phone Number <span className="text-brand">*</span>
+                    10-Digit Indian Phone Number <span className="text-brand">*</span>
                   </label>
                   <div className="relative">
                     <Phone className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -222,6 +281,7 @@ export default function Checkout() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="9876543210"
+                      aria-invalid={Boolean(errors.phone)}
                       className={`w-full h-11 pl-19 pr-4 rounded-xl bg-surface border text-sm text-heading placeholder:text-muted focus:outline-none transition-colors ${
                         errors.phone
                           ? "border-red-500 focus:border-red-500"
@@ -230,7 +290,7 @@ export default function Checkout() {
                     />
                   </div>
                   {errors.phone ? (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
                       {errors.phone}
                     </p>
                   ) : (
@@ -257,6 +317,7 @@ export default function Checkout() {
                       value={formData.address}
                       onChange={handleChange}
                       placeholder="House / Flat No., Building Name, Street, Sector / Locality, Landmark"
+                      aria-invalid={Boolean(errors.address)}
                       className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border text-sm text-heading placeholder:text-muted focus:outline-none transition-colors resize-none ${
                         errors.address
                           ? "border-red-500 focus:border-red-500"
@@ -265,7 +326,7 @@ export default function Checkout() {
                     />
                   </div>
                   {errors.address && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
                       {errors.address}
                     </p>
                   )}
@@ -300,7 +361,6 @@ export default function Checkout() {
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Option 1: Cash on Delivery */}
                 <label
                   className={`p-4 rounded-xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                     formData.paymentMethod === "cod"
@@ -327,7 +387,6 @@ export default function Checkout() {
                   </div>
                 </label>
 
-                {/* Option 2: UPI on Delivery */}
                 <label
                   className={`p-4 rounded-xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                     formData.paymentMethod === "upi"
@@ -369,7 +428,6 @@ export default function Checkout() {
                 </span>
               </div>
 
-              {/* Read-Only List of Items in Order */}
               <div className="space-y-3.5 max-h-64 overflow-y-auto pr-1 pb-5 mb-5 border-b border-border">
                 {cartItems.map((item) => (
                   <div
@@ -377,7 +435,6 @@ export default function Checkout() {
                     className="flex items-start justify-between gap-3 text-sm"
                   >
                     <div className="flex items-start gap-2 min-w-0">
-                      {/* Pure Veg Symbol */}
                       <span className="w-3.5 h-3.5 mt-1 border border-veg-text rounded-[2px] flex items-center justify-center shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full bg-veg-text" />
                       </span>
@@ -398,7 +455,6 @@ export default function Checkout() {
                 ))}
               </div>
 
-              {/* Bill Breakdown */}
               <div className="space-y-3 text-sm pb-5 mb-5 border-b border-border">
                 <div className="flex items-center justify-between text-muted">
                   <span>Item Total</span>
@@ -431,7 +487,6 @@ export default function Checkout() {
                 </div>
               </div>
 
-              {/* Grand Total */}
               <div className="flex items-baseline justify-between mb-6">
                 <div>
                   <span className="font-heading text-lg font-bold text-heading block">
@@ -446,26 +501,18 @@ export default function Checkout() {
                 </span>
               </div>
 
-              {/* Submit Button */}
               <button
                 type="submit"
-                className="btn-primary w-full justify-center py-3.5 text-base"
+                disabled={isPlacingOrder}
+                className="btn-primary w-full justify-center py-3.5 text-base disabled:opacity-60"
               >
-                <span>Place Order · ₹{grandTotal}</span>
+                <span>
+                  {isPlacingOrder
+                    ? "Placing Order..."
+                    : `Place Order · ₹${grandTotal}`}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-
-              {/* Validation Confirmation Banner (Ready for Day 23 Redirect) */}
-              {orderPreviewSubmitted && (
-                <div className="mt-4 p-3.5 rounded-xl bg-veg-bg border border-[#cfe3c8] text-xs text-veg-text flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>
-                    Delivery details validated for{" "}
-                    <strong>{formData.fullName}</strong> (+91 {formData.phone}).
-                    Order submission &amp; tracking redirect will be wired on Day 23!
-                  </span>
-                </div>
-              )}
 
               <div className="mt-4 pt-4 border-t border-border flex items-center justify-center gap-2 text-xs text-muted">
                 <ShieldCheck className="w-4 h-4 text-veg-text shrink-0" />
