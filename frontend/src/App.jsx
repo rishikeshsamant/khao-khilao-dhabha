@@ -11,6 +11,7 @@ import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import OrderConfirmation from "./pages/OrderConfirmation";
 import Checkout from "./pages/Checkout";
+import TrackOrder from "./pages/TrackOrder";
 
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-confirmation/:id" element={<OrderConfirmation />} />
+          <Route path="/track-order" element={<TrackOrder />} />
           <Route path="/login" element={<Login />} />
         </Routes>
       </main>
