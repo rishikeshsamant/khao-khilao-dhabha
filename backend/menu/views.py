@@ -33,3 +33,7 @@ class MenuItemListView(generics.ListAPIView):
             queryset = queryset.filter(is_bestseller=True)
 
         return queryset
+
+class MenuItemDetailView(generics.RetrieveAPIView):
+    queryset = MenuItem.objects.select_related('category').filter(is_available=True)
+    serializer_class = MenuItemSerializer
