@@ -4,8 +4,7 @@ export default function BrandLogo({ className = "", variant = "light" }) {
     variant === "dark" ? "text-banner-accent" : "text-brand";
 
   return (
-    <a
-      href="/"
+    <div
       className={`inline-flex items-center gap-3 ${className}`}
     >
       {/* Dining Icon */}
@@ -39,6 +38,6 @@ export default function BrandLogo({ className = "", variant = "light" }) {
           DHABA
         </span>
       </div>
-    </a>
+    </div>
   );
 }
